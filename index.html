@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product video portfolio</title>
+<title>Usama Rehman | Video ads for DIY and hobby brands</title>
+<meta name="description" content="Usama Rehman makes short video ads for DIY, craft and hobby brands: creator ad edits and AI ads with hooks, captions and offer overlays, in 3 versions to test.">
+<meta property="og:title" content="Usama Rehman | Video ads for DIY and hobby brands">
+<meta property="og:description" content="Creator ad edits and AI ads for DIY and hobby brands, in 3 versions to test.">
+<meta property="og:image" content="https://usamarehman571.github.io/portfolio/v/cafe.jpg">
 <meta name="claude:search" content="A freelance portfolio page for short-form video ads made for DIY and hobby brands, with eight playable vertical videos: creator ad edits and AI holiday ads for miniature kits. It shows a featured client, a three-step process and three priced packages. Warm pink and chocolate colours with phone-framed videos, like a creative studio landing page or showreel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap">
@@ -79,12 +83,23 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);ga
 footer p{color:#fff;opacity:.92;margin-top:12px;font-size:18px}
 footer .box{background:#fff;color:#2e1812;border-radius:18px;padding:22px}
 footer .box b{font-family:"Familjen Grotesk",sans-serif;font-size:22px;display:block}
-footer .box span{display:block;color:#5b3a30;margin-top:6px}
+footer .box .mail{display:inline-block;margin-top:8px;font-size:18px;font-weight:600;color:#e8452c;overflow-wrap:anywhere}
+footer .soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer .soc a{text-decoration:none;font-weight:600;border:1.5px solid #e6bfae;border-radius:999px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;color:#2e1812}
+footer .soc a:hover{border-color:#e8452c;color:#e8452c}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p{color:var(--soft);margin-top:12px}
+.jobs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;border-top:1px solid var(--line);padding:14px 0}
+.jobs b{font-family:"Familjen Grotesk",sans-serif;font-size:18px}
+.jobs i{font-style:normal;color:var(--soft);font-size:14px;text-align:right}
+.jobs span{grid-column:1/-1;color:var(--soft);font-size:15px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Video ads for hobby brands</b><a href="#work">Work</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Usama Rehman</b><a href="#work">Work</a><a href="#about">About</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band hero">
   <div class="wrap">
@@ -128,6 +143,22 @@ footer .box span{display:block;color:#5b3a30;margin-top:6px}
   </div>
 </section>
 
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Hi, I'm Usama</h2>
+      <p>I'm a videographer and video editor based in Lahore, Pakistan, with 3+ years of agency, commercial and studio production and a degree in Graphic Design. I shoot, edit, colour-grade and deliver short-form video for brands, so your ad is built by someone who understands both the camera and the cut.</p>
+      <p>Tools: Premiere Pro, colour grading with LUTs, Lightroom, Photoshop and AI video tools.</p>
+    </div>
+    <ul class="jobs">
+      <li><b>Infinity Studios</b><i>2026 to now</i><span>Photographer and videographer: food, beverage and product content, Reels and TikToks for agency clients</span></li>
+      <li><b>The Grey Concept</b><i>2025 to now</i><span>Visual designer and production executive: storyboards, mood boards and footage workflows for campaigns</span></li>
+      <li><b>JFW Footwear</b><i>2024</i><span>Product launch reels and promo videos for e-commerce and social media</span></li>
+      <li><b>Freelance</b><i>2021 to now</i><span>Brand videos, lookbooks and catalogue shoots for fashion and retail brands</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band" id="how">
   <div class="wrap">
     <h2>Three versions, one winner</h2>
@@ -155,7 +186,7 @@ footer .box span{display:block;color:#5b3a30;margin-top:6px}
       <h2>Have a kit that deserves a better ad?</h2>
       <p>Send me one product and I'll tell you how I'd turn it into an ad, free, before you decide anything.</p>
     </div>
-    <div class="box"><b>Get in touch</b><span>Add your email, Upwork or Contra link here.</span></div>
+    <div class="box"><b>Get in touch</b><a class="mail" href="mailto:usamar.studio@gmail.com">usamar.studio@gmail.com</a><div class="soc"><a href="https://www.behance.net/usamar" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/usama-r" target="_blank" rel="noopener">LinkedIn</a></div></div>
   </div>
 </footer>
 
