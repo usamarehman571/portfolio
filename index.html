@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product video portfolio</title>
+<meta name="claude:search" content="A freelance portfolio page for short-form video ads made for DIY and hobby brands, with eight playable vertical videos: creator ad edits and AI holiday ads for miniature kits. It shows a featured client, a three-step process and three priced packages. Warm pink and chocolate colours with phone-framed videos, like a creative studio landing page or showreel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6d9cc,#22130e);--ink:light-dark(#2e1812,#f6dccf);--soft:light-dark(#5b3a30,#d9b8aa);--card:light-dark(#fff4ee,#2f1c15);--deep:#2e1812;--on-deep:#f6dccf;--acc:#e8452c;--line:light-dark(#e6bfae,#4a2e24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk","DM Sans",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav b{font-family:"Familjen Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover{color:var(--acc)}
+@media(max-width:640px){nav b{display:none}nav .wrap{gap:16px;justify-content:space-between}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--soft);margin-top:18px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px}
+.facts div{font-size:14px;color:var(--soft)}
+.facts strong{display:block;font:700 34px/1 "Familjen Grotesk",sans-serif;color:var(--ink)}
+.stage{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;max-width:540px;width:100%;justify-self:center}
+.ph{background:#2e1812;border-radius:28px;padding:7px;box-shadow:0 18px 40px #2e181240}
+.ph img,.ph video{border-radius:22px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#2e1812}
+.stage .ph:first-child{transform:rotate(-7deg) translateX(18%);opacity:.95}
+.stage .ph:last-child{transform:rotate(7deg) translateX(-18%);opacity:.95}
+.stage .ph:nth-child(2){position:relative;z-index:1}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:400px}}
+.client{background:var(--deep);color:var(--on-deep)}
+.client .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.client p{color:#d9b8aa;margin-top:12px}
+.client ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.client li{border-top:1px solid #4a2e24;padding-top:10px;display:flex;justify-content:space-between;gap:12px}
+.client li span:last-child{color:var(--acc);font-weight:600}
+@media(max-width:760px){.client .wrap{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:28px}
+.card{background:var(--card);border-radius:20px;padding:10px 10px 16px;display:flex;flex-direction:column;gap:8px}
+.card video{border-radius:14px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#2e1812;margin-bottom:6px}
+.card .t{padding-inline:6px;display:grid;gap:6px}
+.tag{font-size:13px;font-weight:600;color:var(--acc)}
+.card p{font-size:15px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.steps div{border-top:3px solid var(--ink);padding-top:14px}
+.steps b{font:700 44px/1 "Familjen Grotesk",sans-serif;color:var(--acc);display:block;margin-bottom:10px}
+.steps p{color:var(--soft);margin-top:6px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+.pk{background:var(--card)}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;align-items:stretch}
+.pack{border:2px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.pack.hot{border-color:var(--acc)}
+.price{font:700 42px/1 "Familjen Grotesk",sans-serif}
+.price small{font-size:16px;font-weight:500;color:var(--soft)}
+.pack ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
+.pack li{margin-bottom:4px}
+.pack .when{font-size:14px;font-weight:600}
+@media(max-width:860px){.packs{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+footer{background:var(--acc);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+footer p{color:#fff;opacity:.92;margin-top:12px;font-size:18px}
+footer .box{background:#fff;color:#2e1812;border-radius:18px;padding:22px}
+footer .box b{font-family:"Familjen Grotesk",sans-serif;font-size:22px;display:block}
+footer .box span{display:block;color:#5b3a30;margin-top:6px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Video ads for hobby brands</b><a href="#work">Work</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Short video ads that make DIY kits look irresistible</h1>
+      <p class="lead">I edit creator videos and build AI ads for DIY, craft and hobby brands: scroll-stopping hooks, captions, offer overlays, ready for Reels and TikTok. Every ad comes in 3 versions, so you can test which one sells best.</p>
+      <div class="ctas"><a class="btn main" href="#work">Watch the work</a><a class="btn" href="#packages">View packages</a></div>
+      <div class="facts">
+        <div><strong>8</strong>kits advertised for one brand</div>
+        <div><strong>29</strong>videos delivered</div>
+        <div><strong>3+</strong>versions of every ad</div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="ph"><img src="v/library.jpg" alt="Magical library ad opening shot"></div>
+      <div class="ph"><video id="heroV" src="v/cafe.mp4" poster="v/cafe.jpg" muted loop playsinline preload="metadata" aria-label="Tiny café ad playing"></video></div>
+      <div class="ph"><img src="v/castle.jpg" alt="July 4th castle ad opening shot"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band client">
+  <div class="wrap">
+    <div>
+      <h2>Featured client: TinyCrafts</h2>
+      <p>An international brand selling DIY miniature kits: tiny cafés, bookstores, libraries and houses. I turned creator footage into short social ads and built AI ads for their July 4th sale, each in several versions with different hooks for testing.</p>
+    </div>
+    <ul>
+      <li><span>Creator video ads</span><span>6 kits</span></li>
+      <li><span>AI holiday sale ads</span><span>2 kits</span></li>
+      <li><span>Videos delivered</span><span>29</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>The work</h2>
+    <p>The best version of each ad. Tap a video to play it with sound.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>Three versions, one winner</h2>
+    <p>You don't have to guess which ad will sell. You test them.</p>
+    <div class="steps">
+      <div><b>1</b><h3>Send your footage or photos</h3><p>Creator clips, product photos, or just your website. Tell me where the ad will run and what offer to push.</p></div>
+      <div><b>2</b><h3>Get 3 versions</h3><p>Each ad comes with 3 different hooks, captioned and sized for Reels, TikTok and Meta ads.</p></div>
+      <div><b>3</b><h3>Test and keep the winner</h3><p>Run them, see which one performs, and I make more in that style.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pk" id="packages">
+  <div class="wrap">
+    <h2>Packages</h2>
+    <p>Fixed prices, clear delivery times. Prices in USD.</p>
+    <div class="packs" id="packs"></div>
+    <p class="note">Every package includes 1 round of revisions per piece. Test Drive is paid upfront; Launch Pack is 50% upfront.</p>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Have a kit that deserves a better ad?</h2>
+      <p>Send me one product and I'll tell you how I'd turn it into an ad, free, before you decide anything.</p>
+    </div>
+    <div class="box"><b>Get in touch</b><span>Add your email, Upwork or Contra link here.</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const work=[
+{k:"library",t:"The Magical Library",tag:"Creator ad",p:"Opens on a grand library scene, then cuts to the build. Hook: “My bookshelf was missing one thing.”"},
+{k:"cafe",t:"The Daily Grind",tag:"Creator ad",p:"A tiny coffee shop kit, from presenter hook to finished build, with the discount code on screen."},
+{k:"castle",t:"Enchanted Castle",tag:"AI ad · July 4th sale",p:"A holiday sale ad with fireworks, build shots and a 15% offer overlay."},
+{k:"sushi",t:"Sakura Sushi Bar",tag:"AI ad · July 4th sale",p:"Close-up detail shots building to a lit-up fireworks reveal."},
+{k:"tinyroom",t:"Tiny Room",tag:"Talking-head creator ad",p:"A 50-second creator review with animated captions and a sale call to action."},
+{k:"bookstore",t:"The Corner Bookstore",tag:"Creator ad",p:"“POV: you finally opened your dream bookstore”, with the kit lit up on a shelf."},
+{k:"garden",t:"Garden House",tag:"Creator ad · lights on",p:"The lights-on moment, shot close, with the offer timed to the reveal."},
+{k:"tea",t:"Tea House",tag:"Creator ad",p:"Slow detail shots that pull the viewer into the tiny tea house."}
+];
+document.getElementById("grid").innerHTML=work.map(w=>`<article class="card"><video src="v/${w.k}.mp4" poster="v/${w.k}.jpg" controls playsinline preload="none" aria-label="${w.t} ad"></video><div class="t"><div class="tag">${w.tag}</div><h3>${w.t}</h3><p>${w.p}</p></div></article>`).join("");
+
+// one video plays at a time
+const vids=[...document.querySelectorAll(".card video")];
+vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{if(o!==v)o.pause()})));
+
+const packs=[
+{n:"Test Drive",pr:"$75",w:"Delivered in 3 days",i:["1 product","1 video ad","3 versions to test"]},
+{n:"Launch Pack",pr:"$300",w:"Delivered in 7 days",hot:1,i:["3 products","1 creator ad + 1 AI ad each","3 versions of every ad"]},
+{n:"Monthly Creative",pr:"$600",per:" / month",w:"Ongoing",i:["8 video ads a month","3 versions of each","1 seasonal or sale ad"]}
+];
+document.getElementById("packs").innerHTML=packs.map(p=>`<div class="pack${p.hot?" hot":""}">${p.hot?'<span class="tag">Best place to start</span>':""}<h3>${p.n}</h3><div class="price">${p.pr}<small>${p.per||""}</small></div><div class="when">${p.w}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+const hv=document.getElementById("heroV");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){hv.play().catch(()=>{hv.controls=true})}else{hv.controls=true}
+}
+</script>
+</body>
+</html>
