@@ -174,9 +174,9 @@ footer .soc a:hover{border-color:#e8452c;color:#e8452c}
 <section class="band pk" id="packages">
   <div class="wrap">
     <h2>Packages</h2>
-    <p>Fixed prices, clear delivery times. Prices in USD.</p>
+    <p>Start with a Test Batch, then move to a monthly plan. Prices in USD.</p>
     <div class="packs" id="packs"></div>
-    <p class="note">Every package includes 1 round of revisions per piece. Test Drive is paid upfront; Launch Pack is 50% upfront.</p>
+    <p class="note">Just need one ad? 1 video with 3 hooks is $45. Every package includes revisions. Test Batch is paid upfront; monthly plans are billed at the start of each month.</p>
   </div>
 </section>
 
@@ -209,9 +209,9 @@ const vids=[...document.querySelectorAll(".card video")];
 vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{if(o!==v)o.pause()})));
 
 const packs=[
-{n:"Test Drive",pr:"$75",w:"Delivered in 3 days",i:["1 product","1 video ad","3 versions to test"]},
-{n:"Launch Pack",pr:"$300",w:"Delivered in 7 days",hot:1,i:["3 products","1 creator ad + 1 AI ad each","3 versions of every ad"]},
-{n:"Monthly Creative",pr:"$600",per:" / month",w:"Ongoing",i:["8 video ads a month","3 versions of each","1 seasonal or sale ad"]}
+{n:"Test Batch",pr:"$150",w:"Delivered in 3 days",hot:1,i:["3 product video ads","3 hooks each (9 versions to test)","$150 comes off your first month"]},
+{n:"Monthly Starter",pr:"$600",per:" / month",w:"Ongoing",i:["8 video ads a month","3 hooks each","1 seasonal or sale ad"]},
+{n:"Monthly Growth",pr:"$1,000",per:" / month",w:"Ongoing",i:["12 video ads a month","3 hooks each","6 static ads"]}
 ];
 document.getElementById("packs").innerHTML=packs.map(p=>`<div class="pack${p.hot?" hot":""}">${p.hot?'<span class="tag">Best place to start</span>':""}<h3>${p.n}</h3><div class="price">${p.pr}<small>${p.per||""}</small></div><div class="when">${p.w}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
 
