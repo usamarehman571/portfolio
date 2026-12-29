@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="One running shoe concept ad shown with three different hooks">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A freelance portfolio page for short-form product video ads made for e-commerce brands. The first screen plays one running shoe ad with three switchable hooks. It shows eight client ads for a miniature kit brand, five concept projects (skincare serum, wireless earbuds, running shoes and a sleep supplement with three hooks each, plus one perfume film), a three-step process and three priced packages.">
+<meta name="claude:search" content="A freelance portfolio page for short-form product video ads made for e-commerce brands. The first screen plays one running shoe ad with three switchable hooks. It shows eight client ads for a miniature kit brand, three concept videos with AI presenters (a phone-style creator video, a founder story and one presenter in English and Spanish), five concept product ads (skincare serum, wireless earbuds, running shoes, a sleep supplement and a perfume film), a three-step process and three priced packages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..100,400..800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Instrument+Serif&family=Sora:wght@400;600&display=swap">
@@ -23,7 +23,7 @@
 --bg:light-dark(#f1f2f0,#121417);--ink:light-dark(#15181c,#eef0ee);--soft:light-dark(#4b5259,#aab1b7);--line:light-dark(#cfd3d1,#30353b);--card:light-dark(#ffffff,#1b1f24);--acc:light-dark(#c2301a,#ff8268);
 --red:#c8321a;--blue:#0a4fae;--gap:clamp(20px,3vw,40px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:60px;scroll-behavior:smooth}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2{font-weight:800;font-stretch:80%;line-height:1;letter-spacing:-.015em;text-wrap:balance}
@@ -39,11 +39,15 @@ video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#15
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+nav .wrap{display:flex;align-items:center;gap:6px;height:64px}
 nav b{margin-right:auto;font-weight:800;font-stretch:80%;font-size:21px}
-nav a{text-decoration:none;font-weight:600;font-size:16px;line-height:44px}
+nav a{text-decoration:none;font-weight:600;font-size:16px;line-height:44px;padding:0 12px;border-radius:8px;white-space:nowrap}
+nav b a{padding:0;font:inherit;line-height:44px}
 nav a:hover{color:var(--acc)}
-@media(max-width:600px){nav a[href="#about"]{display:none}nav .wrap{gap:16px}nav b{font-size:19px;white-space:nowrap}}
+nav a[aria-current=true]{color:var(--acc)}
+nav a.cta{background:var(--ink);color:var(--bg);margin-left:8px;padding:0 18px}
+nav a.cta:hover{background:var(--acc);color:var(--bg)}
+@media(max-width:600px){nav a[href="#about"]{display:none}nav b{font-size:18px}nav a{font-size:15px;padding:0 8px}nav b a{font-size:18px;padding:0}nav a.cta{margin-left:4px;padding:0 14px}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:8px;font-weight:700;text-decoration:none;white-space:nowrap}
 
@@ -63,42 +67,86 @@ nav a:hover{color:var(--acc)}
 .demo button:hover,.demo button[aria-pressed=true]{color:#fff}
 .demo button[aria-pressed=true]::after{transform:scaleX(var(--p,0))}
 .demo .cap{font-size:15px;color:#dce8fa;margin-top:18px}
+.demo .snd{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font:600 16px/1.2 Archivo,sans-serif;color:#fff;text-transform:none;width:auto;padding:0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.demo .snd::before,.demo .snd::after{display:none}
 @media(max-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.demo{max-width:620px}}
 @media(max-width:600px){.demo{grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:16px}.demo button{font-size:22px}.demo .cap{font-size:14px}}
 
-.intro{display:flex;justify-content:space-between;align-items:end;gap:var(--gap);flex-wrap:wrap}
-.panel{border-radius:20px;padding:clamp(20px,3.6vw,52px);margin-top:clamp(28px,4vw,48px)}
-.panel .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--gap);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
-@media(max-width:800px){.panel .top{grid-template-columns:minmax(0,1fr)}}
-.panel .kind{font-weight:700;font-size:16px;margin-bottom:10px}
-.panel video{border-radius:14px}
-.tiny{background:#f6d9cc;color:#2e1812}.tiny p{color:#5b3a30}.tiny .kind{color:#a82a15}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:18px var(--gap);flex-wrap:wrap}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:16px;text-decoration:none}
+.jump a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.group{margin-top:clamp(64px,8vw,112px)}
+.group>h3{font-size:clamp(28px,3.2vw,42px);font-weight:800;font-stretch:80%;line-height:1.05;letter-spacing:-.01em}
+.group>p{margin-top:10px;color:var(--soft)}
+.panel{border-radius:20px;padding:clamp(20px,3.2vw,44px)}
+.kind{font-weight:700;font-size:16px}
+/* every video is a poster that opens the player */
+.th{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;cursor:pointer;background:#15181c;isolation:isolate}
+.th img{display:block;width:100%;height:100%;object-fit:cover}
+.th::after{content:"";position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2315181c'%3E%3Cpath d='M8 5.2v13.6L19 12z'/%3E%3C/svg%3E") 54% 50%/26px no-repeat}
+.th:hover::after{background-color:#ffd9cf}
+.th:focus-visible,.vs button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.tiny{background:#f6d9cc;color:#2e1812;margin-top:clamp(28px,4vw,48px)}.tiny p{color:#5b3a30}.tiny .kind{color:#a82a15;margin-bottom:10px}
+.tiny .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--gap);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+@media(max-width:800px){.tiny .top{grid-template-columns:minmax(0,1fr)}}
 .facts{display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap}
 .facts li{font-size:15px;color:#5b3a30;max-width:14ch;line-height:1.3}
 .facts strong{display:block;font-size:46px;font-weight:800;font-stretch:80%;line-height:1;color:#2e1812;margin-bottom:4px}
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(12px,1.8vw,24px)}
 .row h3{margin:14px 0 4px}.row p{font-size:15.5px;line-height:1.45}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,32px)}
-.three .hook{margin-top:16px;line-height:1.08}
-.three .why{font-size:15.5px;margin-top:8px}
-@media(max-width:800px){.row,.three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px;margin-inline:calc(-1*clamp(20px,3.6vw,52px));padding-inline:clamp(20px,3.6vw,52px);scroll-padding-inline:20px;padding-bottom:12px}.row>*,.three>*{flex:0 0 min(68%,270px);scroll-snap-align:start}}
-.ond{background:#ecdcc8;color:#33241a}.ond p{color:#5c4635}
-.ond h2{font:400 clamp(44px,5.6vw,80px)/.95 "Instrument Serif",serif;letter-spacing:-.01em}
-.ond .hook{font:400 clamp(26px,2.5vw,34px)/1.08 "Instrument Serif",serif;color:#33241a}
-.rov{background:#d5cec4;color:#15181c}.rov p{color:#42403c}
-.rov h2{font:400 clamp(46px,6vw,88px)/.95 Anton,Impact,sans-serif;letter-spacing:0;color:#b3240f}
-.rov .hook{font:400 clamp(22px,2.1vw,29px)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;color:#15181c}
-.noc{background:#0b0d10;color:#f2f3f4;box-shadow:inset 0 0 0 1px #262b31}.noc p{color:#a9b0b8}
-.noc h2{font:600 clamp(36px,4.6vw,66px)/1 Sora,sans-serif;letter-spacing:-.03em}
-.noc .hook{font:600 clamp(19px,1.7vw,23px)/1.25 Sora,sans-serif;color:#fff}
-.kal{background:#1a2457;color:#f3ead9}.kal p{color:#c3c8e0}
-.kal h2{font:500 clamp(44px,5.8vw,84px)/.95 "Cormorant Garamond",serif;letter-spacing:.08em;text-transform:uppercase}
-.kal .hook{font:500 clamp(25px,2.4vw,33px)/1.1 "Cormorant Garamond",serif;color:#f3ead9}
-.dus{background:#10231a;color:#f0e4d2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,6vw,96px);align-items:center}
-.dus p{color:#bccabd}.dus .kind{color:#f0e4d2}
-.dus h2{font:500 clamp(54px,7.4vw,108px)/.95 "Cormorant Garamond",serif;letter-spacing:.06em}
-.dus .line{font:italic 500 clamp(28px,3vw,42px)/1.15 "Cormorant Garamond",serif;color:#f0e4d2;margin:28px 0 14px}
-@media(max-width:800px){.dus{grid-template-columns:minmax(0,1fr)}.dus video{max-width:320px}}
+@media(max-width:800px){.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px;margin-inline:-20px;padding:4px 20px 12px;scroll-padding-inline:20px}.row>*{flex:0 0 min(64%,250px);scroll-snap-align:start}}
+/* list of versions: hooks or languages */
+.vs{display:grid}
+.vs button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:13px 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.vs li:last-child button{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.vs button:hover,.vs button[aria-current=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.talk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(24px,3vw,40px)}
+.talk article{display:flex;flex-direction:column;border-radius:20px;padding:clamp(16px,1.6vw,22px)}
+.talk .kind{margin-top:18px}.talk h4{margin:0;font-size:32px;line-height:1.05}.talk .d{font-size:16px;line-height:1.45;margin:10px 0 18px}
+.talk .vs{margin-top:auto}.talk .vs button{font-size:17px;font-weight:600;line-height:1.3}
+@media(max-width:900px){.talk{grid-template-columns:minmax(0,1fr)}.talk article{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:0 clamp(16px,4vw,32px);grid-template-rows:auto auto 1fr auto}.talk .th{grid-row:1/span 4;align-self:start}.talk .kind{margin-top:0}}
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(24px,3vw,40px)}
+.ads article{border-radius:20px;padding:clamp(18px,2vw,28px);display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:clamp(16px,2vw,28px)}
+.ads .tx{display:flex;flex-direction:column}
+.ads h4{margin:0}.ads .d{font-size:16px;line-height:1.45;margin:12px 0 20px}.ads .vs{margin-top:auto}
+.ads .wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:center;padding:clamp(20px,3.2vw,44px)}
+@media(max-width:1080px){.ads{grid-template-columns:minmax(0,1fr)}}
+.ond{background:#ecdcc8;color:#33241a}.ond .d{color:#5c4635}.ond h4{font:400 clamp(44px,4.4vw,62px)/.95 "Instrument Serif",serif}.ads .ond .vs button{font:400 24px/1.12 "Instrument Serif",serif}
+.rov{background:#d5cec4;color:#15181c}.rov .d{color:#42403c}.rov h4{font:400 clamp(44px,4.4vw,62px)/1 Anton,Impact,sans-serif;color:#b3240f}.ads .rov .vs button{font:400 21px/1.2 Anton,Impact,sans-serif;text-transform:uppercase}
+.noc{background:#0b0d10;color:#f2f3f4;box-shadow:inset 0 0 0 1px #262b31}.noc .d{color:#a9b0b8}.noc h4{font:600 clamp(36px,3.5vw,50px)/1 Sora,sans-serif;letter-spacing:-.03em}.ads .noc .vs button{font:600 18px/1.3 Sora,sans-serif}
+.kal{background:#1a2457;color:#f3ead9}.kal .d{color:#c3c8e0}.kal h4{font:500 clamp(36px,3vw,42px)/1 "Cormorant Garamond",serif;letter-spacing:.03em;text-transform:uppercase}.ads .kal .vs button{font:500 23px/1.15 "Cormorant Garamond",serif}
+.dus{background:#10231a;color:#f0e4d2}.dus .d{color:#bccabd}.dus h4{font:500 clamp(50px,7vw,100px)/.95 "Cormorant Garamond",serif;letter-spacing:.06em}
+.dus .line{font:italic 500 clamp(27px,3vw,40px)/1.15 "Cormorant Garamond",serif;margin-top:24px}
+.talk h4{font-size:clamp(34px,3.2vw,44px)}
+/* phones: poster beside the text keeps the page short */
+@media(max-width:600px){.talk,.ads{gap:14px}
+.talk article,.ads article,.ads .wide{grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:0 14px;padding:14px;border-radius:18px}
+.talk article{grid-template-rows:auto auto 1fr auto}
+.ads .wide .tx{order:1}
+.talk h4,.ads h4{font-size:32px}.noc h4{font-size:29px}.kal h4{font-size:29px;letter-spacing:0}
+.talk .kind{font-size:14px;line-height:1.25;margin-bottom:4px}
+.talk .d,.ads .d{font-size:14.5px;line-height:1.4;margin:8px 0 12px}
+.dus .line{font-size:24px;margin-top:12px}
+.talk .vs button{font-size:15px;padding:12px 0}.ads .ond .vs button{font-size:20px}.ads .rov .vs button{font-size:17px}.ads .noc .vs button{font-size:15px}.ads .kal .vs button{font-size:18px}
+.talk .vs button,.ads .vs button{min-height:44px}
+.th::after{width:44px;height:44px;right:8px;bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.facts strong{font-size:38px}.facts li{font-size:14px}
+.jump{gap:8px}.jump a{padding:0 12px;font-size:14.5px;white-space:nowrap}}
+/* player */
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0b0d10;color:#f2f3f4;overflow:hidden}
+dialog::backdrop{background:#0b0d10}
+.pw{height:100%;max-width:1080px;margin-inline:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:28px clamp(16px,4vw,48px)}
+.pw video{width:auto;height:min(calc(100dvh - 56px),860px);max-width:100%;border-radius:16px;object-fit:contain}
+.pw h2{font-size:clamp(30px,3.6vw,48px);margin:8px 0 22px}
+.pw .kind{color:#aab1b7}
+.pw .vs{max-height:46dvh;overflow:auto;padding-right:6px}.pw .vs button{font-size:18px;font-weight:600;line-height:1.3;color:#aab1b7}.pw .vs button[aria-current=true]{color:#fff}.pw .vs button:hover{color:#fff}
+.pw .ask{margin-top:26px;background:#fff;color:#15181c}.pw .ask:hover{background:#dce8fa}
+.x{position:absolute;z-index:2;top:16px;right:16px;all:unset;position:absolute;top:16px;right:16px;z-index:2;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;border-radius:99px;background:#f2f3f4;color:#15181c;font:700 16px/44px Archivo,sans-serif}
+.x:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:800px){.pw{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:70px 0 14px;justify-items:center}.pw video{width:calc(100% - 32px);height:100%;max-width:none;min-height:0;background:none;border-radius:0}.pw .sd{width:100%}.pw h2{position:absolute;top:22px;left:16px;right:110px;font-size:22px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.pw .kind{display:none}.pw .ask{display:flex;margin:12px 16px 0}
+.pw .vs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 16px}.pw .vs li{flex:none}.pw .vs button,.pw .vs li:last-child button{white-space:nowrap;border:0;min-height:44px;padding:0 16px;line-height:44px;font-size:15px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #4b5259;text-decoration:none}.pw .vs button[aria-current=true]{background:#f2f3f4;color:#15181c;box-shadow:none}}
+body:has(dialog[open]){overflow:hidden}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,52px);border-top:2px solid var(--ink)}
 .steps li{padding:22px var(--gap) 0 0}
@@ -114,7 +162,9 @@ nav a:hover{color:var(--acc)}
 .pack .price{font-size:clamp(46px,5vw,68px);font-weight:800;font-stretch:80%;line-height:1}
 .pack .price small{font-size:17px;font-weight:500;font-stretch:100%}
 .pack ul{display:grid;gap:8px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
-.pack .go{margin-top:auto;background:#fff;color:#15181c}
+.pack ul{margin-bottom:8px}
+.pack .go{margin-top:auto;background:var(--ink);color:var(--bg)}.pack .go:hover{background:var(--acc)}
+.pack.hot .go{background:#fff;color:#15181c}.pack.hot .go:hover{background:#ffd9cf}
 @media(max-width:860px){.packs{grid-template-columns:minmax(0,1fr)}}
 .note{margin-top:22px;color:var(--soft);font-size:16px}
 
@@ -128,22 +178,44 @@ nav a:hover{color:var(--acc)}
 
 footer{background:var(--blue);color:#fff}
 footer h2{font-size:clamp(40px,6.4vw,92px);max-width:13ch}
-footer .low{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:32px}
-footer p{font-size:19px;color:#dce8fa;max-width:44ch}
-footer .btn{background:#fff;color:#15181c;margin-top:22px;overflow-wrap:anywhere}
-footer .soc{display:flex;flex-wrap:wrap;gap:6px 26px}
-footer .soc a{font-weight:600;line-height:44px;text-underline-offset:5px}
-@media(max-width:800px){footer .low{grid-template-columns:minmax(0,1fr)}}
+footer .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,88px);align-items:start}
+footer h2{font-size:clamp(40px,5vw,72px)}
+footer .two p{font-size:19px;color:#dce8fa;max-width:44ch}
+footer .alt{margin-top:32px;font-weight:700}
+footer .soc{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:4px}
+footer .soc a,footer .soc button{font:600 17px/44px Archivo,sans-serif;color:#fff;text-decoration:underline;text-underline-offset:5px;background:none;border:0;padding:0;cursor:pointer}
+.lead-f{background:#fff;color:#15181c;color-scheme:light;border-radius:20px;padding:clamp(20px,2.8vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.lead-f>*{grid-column:1/-1}.lead-f .h{grid-column:auto}
+.lead-f h3{font-size:24px}
+.lead-f label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+.lead-f label span{font-weight:400;color:#5a6168}
+.lead-f input,.lead-f select,.lead-f textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #858c92;border-radius:8px;background:#fff;color:#15181c;font:400 17px/1.4 Archivo,sans-serif}
+.lead-f textarea{min-height:104px;resize:vertical;display:block}
+.lead-f :is(input,select,textarea):focus-visible{outline:3px solid #0a4fae;outline-offset:1px;border-color:#0a4fae}
+.lead-f [aria-invalid=true]{border-color:#b3240f;border-width:2px}
+.lead-f .er{color:#b3240f;font-size:15px;font-weight:600;margin-top:6px;max-width:none}
+.lead-f .er:empty{display:none}
+.lead-f .send{width:100%;background:#c8321a;color:#fff}.lead-f .send:hover{background:#a82a15}.lead-f .send[disabled]{background:#6b7177;cursor:wait}
+.lead-f button{border:0;font:700 17px/1.2 Archivo,sans-serif;cursor:pointer}
+.lead-f .hp{position:absolute;left:-9999px}
+.lead-f [hidden]{display:none}
+footer .lead-f p{color:#3f464c;font-size:16px;max-width:none}footer .lead-f p.er{color:#b3240f;font-size:15px}
+.lead-f .out{display:grid;gap:14px}.lead-f .out h3:focus{outline:0}
+.lead-f .out .btn{background:#15181c;color:#fff;width:100%}.lead-f .out .btn:hover{background:#0a4fae}
+.lead-f .out .back{background:none;color:#15181c;box-shadow:inset 0 0 0 1.5px #858c92}.lead-f .out .back:hover{background:#eef0ee}
+.lead-f.done>:not(.out){display:none}
+@media(max-width:860px){footer .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lead-f .h{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Usama Rehman</b><a href="#work">Work</a><a href="#packages">Packages</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Main"><div class="wrap"><b><a href="#top">Usama Rehman</a></b><a href="#work">Work</a><a href="#packages">Packages</a><a href="#about">About</a><a class="cta" href="#contact">Contact</a></div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero" id="top"><div class="wrap">
   <div>
     <h1>Product videos and ads that give you 3 hooks to test</h1>
-    <p class="lead">I edit creator videos and build AI ads for <span style="white-space:nowrap">e-commerce</span> brands, with hooks, captions and offer overlays, ready for Reels and TikTok. Every ad comes in 3 versions, so you can test which one sells best.</p>
+    <p class="lead">I edit creator videos and build AI ads, talking presenters included, for <span style="white-space:nowrap">e-commerce</span> brands, with hooks, captions and offer overlays, ready for Reels and TikTok. Every ad comes in 3 versions, so you can test which one sells best.</p>
     <div class="ctas"><a class="btn a" href="#work">Watch the work</a><a class="btn b" href="#packages">View packages</a></div>
   </div>
   <div class="demo">
@@ -155,15 +227,16 @@ footer .soc a{font-weight:600;line-height:44px;text-underline-offset:5px}
         <li><button type="button" data-k="rovek-3" aria-pressed="false">Lace up. Go.</button></li>
       </ol>
       <p class="cap">One ad, three openings. Tap a hook to switch. Concept project, made with AI video.</p>
+      <button type="button" class="snd" id="snd">Watch with sound</button>
     </div>
   </div>
 </div></header>
 
 <main>
 <section class="sec" id="work"><div class="wrap">
-  <div class="intro"><h2>The work</h2><p class="soft">Tap any video to play it with sound.</p></div>
+  <div class="intro"><h2>The work</h2><div class="jump"><a href="#client">Client ads</a><a href="#talking">Talking videos</a><a href="#product">Product ads</a></div></div>
 
-  <article class="panel tiny">
+  <article class="panel tiny" id="client">
     <div class="top">
       <div><p class="kind">Client work</p><h2>TinyCrafts</h2><p style="margin-top:16px">An international brand selling DIY miniature kits. I turned creator footage into short social ads and built AI ads for their July 4th sale, each in several versions with different hooks for testing.</p></div>
       <ul class="facts"><li><strong>8</strong>kits advertised</li><li><strong>29</strong>videos delivered</li><li><strong>3+</strong>versions of every ad</li></ul>
@@ -171,46 +244,27 @@ footer .soc a{font-weight:600;line-height:44px;text-underline-offset:5px}
     <div class="row" id="tiny"></div>
   </article>
 
-  <article class="panel ond">
-    <div class="top">
-      <div><p class="kind">Concept project, made with AI video</p><h2>Ondelle</h2></div>
-      <p>A made-up skincare serum. Warm light, slow texture shots and quiet type, with a new opening shot for each hook.</p>
+  <div class="group" id="talking">
+    <h3>Talking videos</h3>
+    <p>AI presenters who hold the product and say your script. A new hook or a new language doesn’t need a new shoot. All three are concept projects, made with AI video.</p>
+    <div class="talk">
+      <article class="noc" data-p="presenter"><h4>noctave</h4></article>
+      <article class="rov" data-p="founder"><h4>ROVEK</h4></article>
+      <article class="ond" data-p="ugc"><h4>Ondelle</h4></article>
     </div>
-    <div class="three" id="ond"></div>
-  </article>
+  </div>
 
-  <article class="panel noc">
-    <div class="top">
-      <div><p class="kind">Concept project, made with AI video</p><h2>noctave</h2></div>
-      <p>Made-up wireless earbuds. Seven parts hang apart, then snap together on the beat, with a sound for every click.</p>
+  <div class="group" id="product">
+    <h3>Product ads</h3>
+    <p>Five made-up brands, each with its own look. Concept projects, made with AI video.</p>
+    <div class="ads">
+      <article class="ond" data-p="ondelle"><h4>Ondelle</h4></article>
+      <article class="noc" data-p="noctave"><h4>noctave</h4></article>
+      <article class="rov" data-p="rovek"><h4>ROVEK</h4></article>
+      <article class="kal" data-p="kalmora"><h4>Kalmora</h4></article>
+      <article class="dus wide" data-p="duskane"><h4>duskane</h4></article>
     </div>
-    <div class="three" id="noc"></div>
-  </article>
-
-  <article class="panel rov">
-    <div class="top">
-      <div><p class="kind">Concept project, made with AI video</p><h2>ROVEK</h2></div>
-      <p>A made-up running shoe. Hard sun, three flat colours and big type, cut to a 144 BPM track.</p>
-    </div>
-    <div class="three" id="rov"></div>
-  </article>
-
-  <article class="panel kal">
-    <div class="top">
-      <div><p class="kind">Concept project, made with AI video</p><h2>Kalmora</h2></div>
-      <p>A made-up sleep supplement. Quiet night scenes, 3D body shots and a calm voiceover, with the source shown on screen for every statistic.</p>
-    </div>
-    <div class="three" id="kal"></div>
-  </article>
-
-  <article class="panel dus">
-    <div>
-      <p class="kind">Concept project, made with AI video</p><h2>duskane</h2>
-      <p class="line">Someone was just here.</p>
-      <p>A made-up perfume, told as one 15-second film. A room at dusk, solo cello, almost no text and no sales message.</p>
-    </div>
-    <div id="dus"></div>
-  </article>
+  </div>
 </div></section>
 
 <section class="sec" id="how" style="padding-top:0"><div class="wrap">
@@ -225,9 +279,9 @@ footer .soc a{font-weight:600;line-height:44px;text-underline-offset:5px}
 <section class="sec pk" id="packages"><div class="wrap">
   <div class="intro"><h2>Packages</h2><p class="soft">Start with a Test Batch, then move to a monthly plan. Prices in USD.</p></div>
   <div class="packs">
-    <div class="pack hot"><h3>Test Batch</h3><div class="price">$150</div><p>Best place to start. Delivered in 3 days.</p><ul><li>3 product video ads</li><li>3 hooks each (9 versions to test)</li><li>$150 comes off your first month</li></ul><a class="btn go" href="#contact">Start with a Test Batch</a></div>
-    <div class="pack"><h3>Monthly Starter</h3><div class="price">$600<small> / month</small></div><p>Ongoing</p><ul><li>8 video ads a month</li><li>3 hooks each</li><li>1 seasonal or sale ad</li></ul></div>
-    <div class="pack"><h3>Monthly Growth</h3><div class="price">$1,000<small> / month</small></div><p>Ongoing</p><ul><li>12 video ads a month</li><li>3 hooks each</li><li>6 static ads</li></ul></div>
+    <div class="pack hot"><h3>Test Batch</h3><div class="price">$150</div><p>Best place to start. Delivered in 3 days.</p><ul><li>3 product video ads</li><li>3 hooks each (9 versions to test)</li><li>$150 comes off your first month</li></ul><a class="btn go" href="#contact" data-pick="batch">Start with a Test Batch</a></div>
+    <div class="pack"><h3>Monthly Starter</h3><div class="price">$600<small> / month</small></div><p>Ongoing</p><ul><li>8 video ads a month</li><li>3 hooks each</li><li>1 seasonal or sale ad</li></ul><a class="btn go" href="#contact" data-pick="starter">Ask about Starter</a></div>
+    <div class="pack"><h3>Monthly Growth</h3><div class="price">$1,000<small> / month</small></div><p>Ongoing</p><ul><li>12 video ads a month</li><li>3 hooks each</li><li>6 static ads</li></ul><a class="btn go" href="#contact" data-pick="growth">Ask about Growth</a></div>
   </div>
   <p class="note">Just need one ad? 1 video with 3 hooks is $45. Every package includes revisions. Test Batch is paid upfront; monthly plans are billed at the start of each month.</p>
 </div></section>
@@ -247,50 +301,117 @@ footer .soc a{font-weight:600;line-height:44px;text-underline-offset:5px}
 </div></section>
 </main>
 
-<footer class="sec" id="contact"><div class="wrap">
-  <h2>Have a product that deserves a better ad?</h2>
-  <div class="low">
-    <div><p>Send me one product and I'll tell you how I'd turn it into an ad, free, before you decide anything.</p><a class="btn" href="mailto:usamar.studio@gmail.com">usamar.studio@gmail.com</a></div>
-    <div class="soc"><a href="https://wa.me/923396252502" target="_blank" rel="noopener">WhatsApp +92 339 6252502</a><a href="https://www.behance.net/usamar" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/usama-r" target="_blank" rel="noopener">LinkedIn</a></div>
+<footer class="sec" id="contact"><div class="wrap two">
+  <div>
+    <h2>Have a product that deserves a better ad?</h2>
+    <p style="margin-top:22px">Send me one product and I'll tell you how I'd turn it into an ad, free, before you decide anything.</p>
+    <p class="alt">Prefer to message me directly?</p>
+    <div class="soc"><a href="https://wa.me/923396252502" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:usamar.studio@gmail.com">usamar.studio@gmail.com</a><button type="button" id="copy" aria-live="polite">Copy email</button><a href="https://www.behance.net/usamar" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/usama-r" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
+  <!-- data-key: Web3Forms access key. Public by design. If it is empty or sending fails, the form hands the message to WhatsApp or email instead. -->
+  <form class="lead-f" id="lead" action="https://api.web3forms.com/submit" method="post" data-key="97fef9dc-414c-4a27-a6b3-2e7fd20f3c8b" novalidate>
+    <h3>Get a free ad idea</h3>
+    <div class="h"><label for="fN">Your name</label><input id="fN" name="name" autocomplete="name" required aria-describedby="eN"><p class="er" id="eN"></p></div>
+    <div class="h"><label for="fE">Email</label><input id="fE" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="eE"><p class="er" id="eE"></p></div>
+    <div><label for="fL">Product link <span>(optional)</span></label><input id="fL" name="product_link" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourstore.com/product"></div>
+    <div><label for="fP">What do you need?</label><select id="fP" name="package"><option value="unsure">Not sure yet</option><option value="single">One ad with 3 hooks, $45</option><option value="batch">Test Batch, $150</option><option value="starter">Monthly Starter, $600 a month</option><option value="growth">Monthly Growth, $1,000 a month</option></select></div>
+    <div><label for="fM">Anything else? <span>(optional)</span></label><textarea id="fM" name="message" rows="3" placeholder="Where the ad will run, your offer, your deadline"></textarea></div>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn send" id="fS">Send my product</button>
+    <div class="out" id="fO" role="status" hidden></div>
+  </form>
 </div></footer>
+
+<dialog id="pl" aria-labelledby="plT"><button type="button" class="x" id="plX">Close</button><div class="pw">
+  <video id="plV" controls playsinline preload="metadata"></video>
+  <div class="sd"><p class="kind" id="plK"></p><h2 id="plT"></h2><ol class="vs" id="plL"></ol><a class="btn ask" id="plA" href="#contact">Get an ad like this</a></div>
+</div></dialog>
 
 <script>
 {
-const $=id=>document.getElementById(id);
-const vid=(k,t)=>`<video src="v/${k}.mp4" poster="v/${k}.jpg" controls playsinline preload="none" aria-label="${t}"></video>`;
-const tiny=[
-["library","The Magical Library","Creator ad. Hook: “My bookshelf was missing one thing.”"],
-["cafe","The Daily Grind","Creator ad, from presenter hook to finished build, with the discount code on screen."],
-["castle","Enchanted Castle","AI ad for July 4th, with fireworks and a 15% offer overlay."],
-["sushi","Sakura Sushi Bar","AI ad for July 4th. Close-ups building to a lit-up reveal."],
-["tinyroom","Tiny Room","A 50-second creator review with animated captions and a sale call to action."],
-["bookstore","The Corner Bookstore","Creator ad. “POV: you finally opened your dream bookstore.”"],
-["garden","Garden House","Creator ad, with the offer timed to the lights-on moment."],
-["tea","Tea House","Creator ad. Slow detail shots that pull you into the tea house."]];
-$("tiny").innerHTML=tiny.map(([k,t,p])=>`<div>${vid(k,t+" ad")}<h3>${t}</h3><p>${p}</p></div>`).join("");
-const three=(id,name,list)=>$(id).innerHTML=list.map(([h,w],i)=>`<div>${vid(({ond:"ondelle-",noc:"noctave-",rov:"rovek-",kal:"kalmora-"})[id]+(i+1),name+" ad, hook "+(i+1)+": "+h)}<div class="hook">${h}</div><p class="why">${w}</p></div>`).join("");
-three("ond","Ondelle serum",[["Serum shouldn’t feel like glue.","Opens on the problem."],["Three drops. That’s all.","Opens on how simple it is."],["Skin first. Makeup, maybe.","Opens on the person."]]);
-three("noc","Noctave earbuds",[["Turn the world down.","Opens on the gesture."],["Seven parts. One click.","Opens on the build."],["Built like a lens.","Opens on the detail."]]);
-three("rov","Rovek running shoe",[["Red means go.","Opens on the product."],["Excuses can’t keep up.","Opens on the runner."],["Lace up. Go.","Opens on the action."]]);
-three("kal","Kalmora sleep magnesium",[["3 AM. Wide awake. Again.","Opens on the problem."],["One mineral. 300+ body processes.","Opens on a sourced fact."],["Your nerves rely on this mineral.","Opens on how the body works."]]);
+const $=id=>document.getElementById(id),AI="Concept project, made with AI video";
+// every project: t title, k kind, d description, v [file, label]
+const P={
+tiny:{t:"TinyCrafts",k:"Client work",v:[["library","The Magical Library"],["cafe","The Daily Grind"],["castle","Enchanted Castle"],["sushi","Sakura Sushi Bar"],["tinyroom","Tiny Room"],["bookstore","The Corner Bookstore"],["garden","Garden House"],["tea","Tea House"]],
+ n:["Creator ad. Hook: “My bookshelf was missing one thing.”","Creator ad, from presenter hook to finished build, with the discount code on screen.","AI ad for July 4th, with fireworks and a 15% offer overlay.","AI ad for July 4th. Close-ups building to a lit-up reveal.","A 50-second creator review with animated captions and a sale call to action.","Creator ad. “POV: you finally opened your dream bookstore.”","Creator ad, with the offer timed to the lights-on moment.","Creator ad. Slow detail shots that pull you into the tea house."]},
+presenter:{t:"Noctave presenter",s:"One presenter, two languages",d:"The same pitch for made-up earbuds, in English and Latin American Spanish.",v:[["presenter-en","English"],["presenter-es","Español"]]},
+founder:{t:"Rovek founder",s:"Founder story",d:"A made-up shoemaker explains why his shoe is so red, in one long take with close-ups.",v:[["founder-1","“Everyone told me to make it black.”"],["founder-2","“Yes, the gaps in the heel are on purpose.”"],["founder-3","“Version one looked like every other shoe.”"]]},
+ugc:{t:"Ondelle creator video",s:"Phone-style creator video",d:"The serum again, this time filmed like a bathroom selfie, with captions that follow her voice.",v:[["ugc-1","“Okay, this is what I mean about sticky serums.”"],["ugc-2","“Watch what three drops do.”"],["ugc-3","“If your serum feels like glue, look at this.”"]]},
+ondelle:{t:"Ondelle serum",d:"A skincare serum. Warm light, slow texture shots and quiet type.",v:[["ondelle-1","Serum shouldn’t feel like glue."],["ondelle-2","Three drops. That’s all."],["ondelle-3","Skin first. Makeup, maybe."]]},
+noctave:{t:"Noctave earbuds",d:"Wireless earbuds. Seven parts hang apart, then snap together on the beat.",v:[["noctave-1","Turn the world down."],["noctave-2","Seven parts. One click."],["noctave-3","Built like a lens."]]},
+rovek:{t:"Rovek running shoe",d:"A running shoe. Hard sun, three flat colours and big type, cut to a 144 BPM track.",v:[["rovek-1","Red means go."],["rovek-2","Excuses can’t keep up."],["rovek-3","Lace up. Go."]]},
+kalmora:{t:"Kalmora sleep magnesium",d:"A sleep supplement. Quiet night scenes and 3D body shots, with a source on screen for every statistic.",v:[["kalmora-1","3 AM. Wide awake. Again."],["kalmora-2","One mineral. 300+ body processes."],["kalmora-3","Your nerves rely on this mineral."]]},
+duskane:{t:"Duskane perfume",d:"A perfume, told as one 15-second film. A room at dusk, solo cello, almost no text and no sales message.",v:[["duskane","Watch the film"]]}};
+const th=(p,i)=>`<button type="button" class="th" data-o="${p}" data-i="${i}" aria-label="Play ${P[p].t}: ${P[p].v[i][1].replace(/"/g,"")}"><img src="v/${P[p].v[i][0]}.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></button>`;
+const list=p=>`<ol class="vs">${P[p].v.map((v,i)=>`<li><button type="button" data-o="${p}" data-i="${i}"${v[0]=="presenter-es"?' lang="es"':""}>${v[1]}</button></li>`).join("")}</ol>`;
+$("tiny").innerHTML=P.tiny.v.map((v,i)=>`<div>${th("tiny",i)}<h3>${v[1]}</h3><p>${P.tiny.n[i]}</p></div>`).join("");
+document.querySelectorAll(".talk article").forEach(a=>{const p=a.dataset.p,h=a.innerHTML;a.innerHTML=`${th(p,0)}<p class="kind">${P[p].s}</p>${h}<p class="d">${P[p].d}</p>${list(p)}`});
+document.querySelectorAll(".ads article").forEach(a=>{const p=a.dataset.p,h=a.innerHTML,w=p=="duskane",tx=`<div class="tx">${h}${w?'<p class="line">Someone was just here.</p>':""}<p class="d">${P[p].d}</p>${w?"":list(p)}</div>`;a.innerHTML=w?tx+th(p,0):th(p,0)+tx});
+// pointing at a hook shows its opening shot
+document.querySelectorAll("article[data-p] .vs button").forEach(b=>{const im=b.closest("article").querySelector(".th img"),t=b.closest("article").querySelector(".th"),f=()=>{im.src=`v/${P[b.dataset.o].v[b.dataset.i][0]}.jpg`;t.dataset.i=b.dataset.i};b.addEventListener("pointerenter",f);b.addEventListener("focus",f)});
 
-$("dus").innerHTML=vid("duskane","Duskane perfume film");
+// ---------- player
+const dl=$("pl"),pv=$("plV"),hv=$("heroV");let op=null,from=null;
+function load(p,i){op=[p,i];const v=P[p].v[i];pv.poster=`v/${v[0]}.jpg`;pv.src=`v/${v[0]}.mp4`;pv.setAttribute("aria-label",P[p].t+": "+v[1]);pv.play().catch(()=>{});
+ $("plL").querySelectorAll("button").forEach((b,n)=>{b.setAttribute("aria-current",n===i);if(n===i)b.scrollIntoView({block:"nearest",inline:"center"})})}
+function open(p,i){from=document.activeElement;$("plT").textContent=P[p].t;$("plK").textContent=P[p].k||AI;$("plL").innerHTML=P[p].v.length>1?P[p].v.map((v,n)=>`<li><button type="button" data-n="${n}"${v[0]=="presenter-es"?' lang="es"':""}>${v[1]}</button></li>`).join(""):"";
+ hv.pause();dl.showModal();history.pushState({pl:1},"");load(p,i)}
+const shut=()=>{if(dl.open)history.back()};
+addEventListener("popstate",()=>{if(dl.open)dl.close()});
+dl.addEventListener("cancel",e=>{e.preventDefault();shut()});
+dl.addEventListener("close",()=>{pv.pause();pv.removeAttribute("src");pv.load();if(from)from.focus({preventScroll:true});if(seen&&!still)play()});
+$("plX").addEventListener("click",shut);
+dl.addEventListener("click",e=>{if(e.target===dl||e.target.classList.contains("pw"))shut()});
+$("plL").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(op[0],+b.dataset.n)});
+$("plA").addEventListener("click",e=>{e.preventDefault();from=null;const m=$("fM"),t=P[op[0]].t;if(!m.value||m.dataset.auto===m.value)m.value=m.dataset.auto=`I’d like something like this one: ${t}${P[op[0]].v.length>1?", “"+P[op[0]].v[op[1]][1].replace(/[“”]|\.$|\.(?=”)/g,"")+"”":""}`;addEventListener("popstate",()=>setTimeout(toForm),{once:true});shut()});
+dl.addEventListener("keydown",e=>{if(e.target===pv)return;const d=e.key=="ArrowRight"||e.key=="ArrowDown"?1:e.key=="ArrowLeft"||e.key=="ArrowUp"?-1:0,n=P[op[0]].v.length;if(d&&n>1){e.preventDefault();load(op[0],(op[1]+d+n)%n)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b)open(b.dataset.o,+b.dataset.i)});
 
-// one video with sound plays at a time
-const hv=$("heroV"),vids=[...document.querySelectorAll(".panel video")];
-vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{if(o!==v)o.pause()})));
-
-// hero: switch hooks by tap, or automatically after a few seconds
+// ---------- hero: switch hooks by tap, or automatically after a few seconds
 const btns=[...document.querySelectorAll("#hooks button")],HOLD=6,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let cur=0,picked=false;
+let cur=0,picked=false,seen=false;
 const play=()=>hv.play().catch(()=>{});
 function show(i,go=true){cur=i;btns.forEach((b,n)=>{b.setAttribute("aria-pressed",n===i);b.style.setProperty("--p",0)});hv.poster=`v/${btns[i].dataset.k}.jpg`;hv.src=`v/${btns[i].dataset.k}.mp4`;if(go)play()}
 btns.forEach((b,i)=>b.addEventListener("click",()=>{picked=true;show(i)}));
+$("snd").addEventListener("click",()=>open("rovek",cur));
 hv.addEventListener("timeupdate",()=>{const len=picked?(hv.duration||15):HOLD;btns[cur].style.setProperty("--p",Math.min(1,hv.currentTime/len));if(!picked&&hv.currentTime>=HOLD)show((cur+1)%3)});
 hv.addEventListener("ended",()=>{picked=false;show((cur+1)%3)});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(still)return;seen&&!dl.open?play():hv.pause()},{threshold:.2}).observe(hv);
 if(still)hv.controls=true;
-else new IntersectionObserver(([e])=>{e.isIntersecting?play():hv.pause()},{threshold:.2}).observe(hv);
+
+// ---------- lead form
+const F=$("lead"),fo=$("fO");
+function toForm(){if(F.classList.contains("done"))again();(innerWidth>860?$("contact"):F).scrollIntoView();if(matchMedia("(hover:hover)").matches)$("fN").focus({preventScroll:true})}
+function again(){F.classList.remove("done");fo.hidden=true;fo.innerHTML=""}
+document.querySelectorAll('a[href="#contact"]:not(#plA)').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(a.dataset.pick)$("fP").value=a.dataset.pick;toForm()}));
+const err=(i,e,t)=>{$(e).textContent=t;t?$(i).setAttribute("aria-invalid","true"):$(i).removeAttribute("aria-invalid");return !t};
+const okN=()=>err("fN","eN",$("fN").value.trim()?"":"Add your name."),okE=()=>{const v=$("fE").value.trim();return err("fE","eE",!v?"Add your email so I can reply.":/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?"":"Check your email, it looks incomplete.")};
+$("fN").addEventListener("input",()=>$("eN").textContent&&okN());$("fE").addEventListener("input",()=>$("eE").textContent&&okE());
+function result(title,text,links){
+ fo.innerHTML="";const h=document.createElement("h3");h.tabIndex=-1;h.textContent=title;const p=document.createElement("p");p.textContent=text;fo.append(h,p);
+ for(const [t,u] of links||[]){const a=document.createElement("a");a.className="btn";a.textContent=t;a.href=u;if(u.startsWith("https"))a.target="_blank",a.rel="noopener";fo.append(a)}
+ const b=document.createElement("button");b.type="button";b.className="btn back";b.textContent=links?"Edit my message":"Send another product";b.onclick=()=>{again();$("fN").focus()};fo.append(b);
+ fo.hidden=false;F.classList.add("done");h.focus({preventScroll:true});F.scrollIntoView({block:"nearest"})}
+F.addEventListener("submit",async e=>{e.preventDefault();
+ const n=okN(),m=okE();if(!n||!m){(n?$("fE"):$("fN")).focus();return}
+ if(F.botcheck.checked)return;
+ const v=id=>$(id).value.trim(),need=$("fP").selectedOptions[0].text;
+ const text=[`Name: ${v("fN")}`,`Email: ${v("fE")}`,v("fL")&&`Product: ${v("fL")}`,`Need: ${need}`,v("fM")&&`Notes: ${v("fM")}`].filter(Boolean).join("\n");
+ const links=[["Send on WhatsApp","https://wa.me/923396252502?text="+encodeURIComponent("Hi Usama, I’d like an ad idea.\n"+text)],["Send by email","mailto:usamar.studio@gmail.com?subject="+encodeURIComponent("Ad idea for "+v("fN"))+"&body="+encodeURIComponent(text)]];
+ if(!F.dataset.key)return result("One last tap","Your message is written. Choose how to send it.",links);
+ const b=$("fS");b.disabled=true;b.textContent="Sending…";
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  const r=await fetch(F.action,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:F.dataset.key,subject:`New lead: ${v("fN")} (${need})`,from_name:"Portfolio site",name:v("fN"),email:v("fE"),product_link:v("fL"),package:need,message:v("fM")})});clearTimeout(t);
+  const j=await r.json();if(!r.ok||!j.success)throw 0;
+  const em=v("fE");F.reset();result("Got it, thank you",`I’ll reply to ${em} with an idea for your ad.`)}
+ catch{result("That didn’t send","Your message is saved here. Send it one of these ways instead.",links)}
+ b.disabled=false;b.textContent="Send my product"});
+
+// ---------- where you are in the page
+const nav=[...document.querySelectorAll('nav a[href^="#"]:not([href="#top"])')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{const a=nav.find(a=>a.hash=="#"+e.target.id);if(a)a.setAttribute("aria-current",e.isIntersecting)}),{rootMargin:"-45% 0px -50% 0px"});
+nav.forEach(a=>io.observe(document.querySelector(a.hash)));
+$("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("usamar.studio@gmail.com");b.textContent="Email copied"}catch{b.textContent="Couldn’t copy"}setTimeout(()=>b.textContent="Copy email",2500)});
 }
 </script>
 </body>
