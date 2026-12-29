@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="One running shoe concept ad shown with three different hooks">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A freelance portfolio page for short-form product video ads made for e-commerce brands. The first screen plays one running shoe ad with three switchable hooks. It shows eight client ads for a miniature kit brand, four concept projects (skincare serum, wireless earbuds and running shoes with three hooks each, plus one perfume film), a three-step process and three priced packages.">
+<meta name="claude:search" content="A freelance portfolio page for short-form product video ads made for e-commerce brands. The first screen plays one running shoe ad with three switchable hooks. It shows eight client ads for a miniature kit brand, five concept projects (skincare serum, wireless earbuds, running shoes and a sleep supplement with three hooks each, plus one perfume film), a three-step process and three priced packages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..100,400..800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Instrument+Serif&family=Sora:wght@400;600&display=swap">
@@ -91,6 +91,9 @@ nav a:hover{color:var(--acc)}
 .noc{background:#0b0d10;color:#f2f3f4;box-shadow:inset 0 0 0 1px #262b31}.noc p{color:#a9b0b8}
 .noc h2{font:600 clamp(36px,4.6vw,66px)/1 Sora,sans-serif;letter-spacing:-.03em}
 .noc .hook{font:600 clamp(19px,1.7vw,23px)/1.25 Sora,sans-serif;color:#fff}
+.kal{background:#1a2457;color:#f3ead9}.kal p{color:#c3c8e0}
+.kal h2{font:500 clamp(44px,5.8vw,84px)/.95 "Cormorant Garamond",serif;letter-spacing:.08em;text-transform:uppercase}
+.kal .hook{font:500 clamp(25px,2.4vw,33px)/1.1 "Cormorant Garamond",serif;color:#f3ead9}
 .dus{background:#10231a;color:#f0e4d2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(28px,6vw,96px);align-items:center}
 .dus p{color:#bccabd}.dus .kind{color:#f0e4d2}
 .dus h2{font:500 clamp(54px,7.4vw,108px)/.95 "Cormorant Garamond",serif;letter-spacing:.06em}
@@ -192,6 +195,14 @@ footer .soc a{font-weight:600;line-height:44px;text-underline-offset:5px}
     <div class="three" id="rov"></div>
   </article>
 
+  <article class="panel kal">
+    <div class="top">
+      <div><p class="kind">Concept project, made with AI video</p><h2>Kalmora</h2></div>
+      <p>A made-up sleep supplement. Quiet night scenes, 3D body shots and a calm voiceover, with the source shown on screen for every statistic.</p>
+    </div>
+    <div class="three" id="kal"></div>
+  </article>
+
   <article class="panel dus">
     <div>
       <p class="kind">Concept project, made with AI video</p><h2>duskane</h2>
@@ -258,10 +269,11 @@ const tiny=[
 ["garden","Garden House","Creator ad, with the offer timed to the lights-on moment."],
 ["tea","Tea House","Creator ad. Slow detail shots that pull you into the tea house."]];
 $("tiny").innerHTML=tiny.map(([k,t,p])=>`<div>${vid(k,t+" ad")}<h3>${t}</h3><p>${p}</p></div>`).join("");
-const three=(id,name,list)=>$(id).innerHTML=list.map(([h,w],i)=>`<div>${vid(({ond:"ondelle-",noc:"noctave-",rov:"rovek-"})[id]+(i+1),name+" ad, hook "+(i+1)+": "+h)}<div class="hook">${h}</div><p class="why">${w}</p></div>`).join("");
+const three=(id,name,list)=>$(id).innerHTML=list.map(([h,w],i)=>`<div>${vid(({ond:"ondelle-",noc:"noctave-",rov:"rovek-",kal:"kalmora-"})[id]+(i+1),name+" ad, hook "+(i+1)+": "+h)}<div class="hook">${h}</div><p class="why">${w}</p></div>`).join("");
 three("ond","Ondelle serum",[["Serum shouldn’t feel like glue.","Opens on the problem."],["Three drops. That’s all.","Opens on how simple it is."],["Skin first. Makeup, maybe.","Opens on the person."]]);
 three("noc","Noctave earbuds",[["Turn the world down.","Opens on the gesture."],["Seven parts. One click.","Opens on the build."],["Built like a lens.","Opens on the detail."]]);
 three("rov","Rovek running shoe",[["Red means go.","Opens on the product."],["Excuses can’t keep up.","Opens on the runner."],["Lace up. Go.","Opens on the action."]]);
+three("kal","Kalmora sleep magnesium",[["3 AM. Wide awake. Again.","Opens on the problem."],["One mineral. 300+ body processes.","Opens on a sourced fact."],["Your nerves rely on this mineral.","Opens on how the body works."]]);
 
 $("dus").innerHTML=vid("duskane","Duskane perfume film");
 
